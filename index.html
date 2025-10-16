@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trends.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+    <header class="sticky-header">
+        <div class="sticky-logo">Trends.</div>
+        <button id="theme-toggle" class="theme-toggle-button">🌙</button>
+    </header>
+
+    <div class="hero-section">
+        <div class="shape-container">
+            <div class="shape cube black"></div>
+            <div class="shape sphere white"></div>
+            <div class="shape cube white"></div>
+            <div class="shape sphere black"></div>
+        </div>
+
+        <main class="main-content">
+            <h1>Trends.</h1>
+            <a href="#shoe-collection" class="explore-button">Explore</a>
+        </main>
+
+        <aside class="awards-panel">
+            <div class="badge">
+                <div class="badge-title">SITE OF THE DAY</div>
+                <div class="badge-body">RECOGNITION OF DESIGN EXCELLENCE</div>
+            </div>
+            <div class="scores">
+                <div class="score-item">
+                    <span class="score-label">UI</span>
+                    <span class="score-value">9.2</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">UX</span>
+                    <span class="score-value">9.5</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">INNOVATION</span>
+                    <span class="score-value">9.0</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="shoe-collection" class="content-section">
+        <section id="style-guide" data-aos="fade-up">
+            <h2 class="section-title">Style Guide</h2>
+            <div class="card-container">
+                 <div class="card">
+                    <img src="images/st.jpg" alt="ストレートチップ" loading="lazy">
+                    <div class="card-content">
+                        <h5><a href="https://www.amazon.co.jp/s?k=ストレートチップ" target="_blank" rel="noopener noreferrer">ストレートチップ</a></h5>
+                        <p>最もフォーマルなデザイン。キャップトゥとも呼ばれるつま先の一文字の切り替えが特徴。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/pt.jpg" alt="プレーントゥ" loading="lazy">
+                    <div class="card-content">
+                        <h5><a href="https://www.amazon.co.jp/s?k=プレーントゥ" target="_blank" rel="noopener noreferrer">プレーントゥ</a></h5>
+                        <p>つま先に飾りのない、シンプルで洗練されたデザイン。汎用性が高い。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/wt.jpg" alt="ウィングチップ" loading="lazy">
+                    <div class="card-content">
+                        <h5><a href="https://www.amazon.co.jp/s?k=ウィングチップ" target="_blank" rel="noopener noreferrer">ウィングチップ</a></h5>
+                        <p>つま先のW字型の切り替えが翼のように見える、華やかなデザイン。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/rf.jpg" alt="ローファー" loading="lazy">
+                    <div class="card-content">
+                        <h5><a href="https://www.amazon.co.jp/s?k=ローファー" target="_blank" rel="noopener noreferrer">ローファー</a></h5>
+                        <p>靴紐がなく、着脱が容易なスリッポン形式の靴。軽快な印象を与える。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/ut.jpg" alt="Uチップ" loading="lazy">
+                    <div class="card-content">
+                        <h5><a href="https://www.amazon.co.jp/s?k=Uチップ" target="_blank" rel="noopener noreferrer">Uチップ</a></h5>
+                        <p>つま先のU字型のステッチが特徴。カジュアルからビジネスまで幅広く合わせやすい。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/mt.jpg" alt="モンクストラップ" loading="lazy">
+                    <div class="card-content">
+                        <h5><a href="https://www.amazon.co.jp/s?k=モンクストラップ" target="_blank" rel="noopener noreferrer">モンクストラップ</a></h5>
+                        <p>バックル付きのストラップで甲を固定する、紐なしのエレガントな靴。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="images/bt.jpg" alt="ブーツ" loading="lazy">
+                    <div class="card-content">
+                        <h5><a href="https://www.amazon.co.jp/s?k=革靴 ブーツ" target="_blank" rel="noopener noreferrer">ブーツ</a></h5>
+                        <p>足首までを覆う丈のデザイン。秋冬のファッションで存在感を発揮する。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="shoe-finder" data-aos="fade-up">
+            <h2 class="section-title">Shoe Finder</h2>
+            <div id="flowchart-container">
+                <div id="question-container">
+                    <p id="question-text">どんなシーンで履きたいですか？</p>
+                    <div id="options-container">
+                        <!-- Buttons will be generated by JavaScript -->
+                    </div>
+                </div>
+                <div id="result-container" style="display: none;">
+                    <h4>あなたへのおすすめは...</h4>
+                    <p id="result-text"></p>
+                    <button id="restart-btn">もう一度診断する</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="brand-list" data-aos="fade-up">
+            <h2 class="section-title">Iconic Brands</h2>
+            <ul>
+                <li>
+                    <h5><a href="https://www.paraboot.com/" target="_blank" rel="noopener noreferrer">🇫🇷 Paraboot (パラブーツ)</a></h5>
+                    <p>フランスを代表するシューズブランド。登山靴由来の製法による、高い堅牢性と快適な履き心地が魅力。</p>
+                </li>
+                <li>
+                    <h5><a href="https://jp.drmartens.com/" target="_blank" rel="noopener noreferrer">🇬🇧 Dr. Martens (ドクターマーチン)</a></h5>
+                    <p>イギリスの象徴的なブランド。エアクッションソールが特徴で、ファッションアイコンとしても人気。</p>
+                </li>
+                <li>
+                    <h5><a href="https://www.church-footwear.com/" target="_blank" rel="noopener noreferrer">🇬🇧 Church's (チャーチ)</a></h5>
+                    <p>イギリスの老舗高級紳士靴ブランド。正統派の英国靴として、世界中で高い評価を得ている。</p>
+                </li>
+                <li>
+                    <h5><a href="https://www.crockettandjones.com/" target="_blank" rel="noopener noreferrer">🇬🇧 Crockett & Jones (クロケット＆ジョーンズ)</a></h5>
+                    <p>チャーチと並ぶ英国の高級靴ブランド。品質の高さと、豊富なデザインバリエーションが特徴。</p>
+                </li>
+                <li>
+                    <h5><a href="https://www.aldenshoe.com/" target="_blank" rel="noopener noreferrer">🇺🇸 Alden (オールデン)</a></h5>
+                    <p>アメリカントラッドを代表するブランド。特にコードバンを使用した靴は世界的に有名。</p>
+                </li>
+                <li>
+                    <h5><a href="https://www.scotchgrain.co.jp/" target="_blank" rel="noopener noreferrer">🇯🇵 SCOTCH GRAIN (スコッチグレイン)</a></h5>
+                    <p>日本の本格革靴ブランド。グッドイヤーウェルト製法にこだわり、高品質な靴を提供。</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="merits-demerits" data-aos="fade-up">
+            <h2 class="section-title">Merits & Demerits</h2>
+            <div class="merits-demerits-container">
+                <div class="merits-column">
+                    <h3>Merits</h3>
+                    <ul>
+                        <li>✔️ 履くほどに足に馴染む</li>
+                        <li>✔️ 手入れをすれば長く使える</li>
+                        <li>✔️ 美しい経年変化（エイジング）</li>
+                        <li>✔️ 高い通気性と吸湿性</li>
+                        <li>✔️ フォーマルな場で信頼感を与える</li>
+                    </ul>
+                </div>
+                <div class="demerits-column">
+                    <h3>Demerits</h3>
+                    <ul>
+                        <li>⚠️ 高品質なものは価格が高い</li>
+                        <li>⚠️ 定期的な手入れが必要</li>
+                        <li>⚠️ 水に弱く、雨の日の着用には注意が必要</li>
+                        <li>⚠️ 履き始めは硬く、足に馴染むまで時間がかかる</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Flowchart Script
+        const flowchartData = {
+            start: {
+                question: 'どんなシーンで履きたいですか？',
+                options: [
+                    { text: '冠婚葬祭・式典', next: 'res_straight_tip' },
+                    { text: 'ビジネス', next: 'q_business_style' },
+                    { text: '休日・カジュアル', next: 'q_casual_style' }
+                ]
+            },
+            q_business_style: {
+                question: 'どのようなビジネススタイルですか？',
+                options: [
+                    { text: 'フォーマルなスーツ', next: 'res_plain_toe' },
+                    { text: 'ジャケパンなど少し着崩したスタイル', next: 'q_business_laces' }
+                ]
+            },
+            q_casual_style: {
+                question: 'どのような服装に合わせますか？',
+                options: [
+                    { text: '綺麗めなジャケットスタイル', next: 'res_monk_strap' },
+                    { text: '幅広いカジュアルウェア', next: 'res_u_tip' },
+                    { text: 'タフな印象の服装', next: 'res_boots' }
+                ]
+            },
+            q_business_laces: {
+                question: '靴紐はあっても良いですか？',
+                options: [
+                    { text: 'はい、靴紐ありが良い', next: 'res_wing_tip' },
+                    { text: 'いいえ、紐なしでスッキリ見せたい', next: 'res_loafer' }
+                ]
+            },
+            res_straight_tip: { result: 'ストレートチップ' },
+            res_plain_toe: { result: 'プレーントゥ' },
+            res_wing_tip: { result: 'ウィングチップ' },
+            res_loafer: { result: 'ローファー' },
+            res_u_tip: { result: 'Uチップ' },
+            res_monk_strap: { result: 'モンクストラップ' },
+            res_boots: { result: 'ブーツ' }
+        };
+
+        const questionContainer = document.getElementById('question-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const resultContainer = document.getElementById('result-container');
+        const resultText = document.getElementById('result-text');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function displayNode(nodeKey) {
+            const node = flowchartData[nodeKey];
+
+            if (node.result) {
+                questionContainer.style.display = 'none';
+                resultContainer.style.display = 'block';
+                resultText.textContent = `「${node.result}」です！`;
+            } else {
+                questionContainer.style.display = 'block';
+                resultContainer.style.display = 'none';
+                questionText.textContent = node.question;
+                optionsContainer.innerHTML = '';
+                node.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'option-btn';
+                    button.textContent = option.text;
+                    button.dataset.next = option.next;
+                    button.addEventListener('click', () => displayNode(option.next));
+                    optionsContainer.appendChild(button);
+                });
+            }
+        }
+        restartBtn.addEventListener('click', () => displayNode('start'));
+        displayNode('start');
+    </script>
+
+    <script>
+        // AOS, Sticky Header, and Theme Toggle Initializer
+        AOS.init({
+            duration: 800,
+            once: true,
+        });
+
+        const stickyHeader = document.querySelector('.sticky-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > window.innerHeight * 0.9) {
+                stickyHeader.classList.add('scrolled');
+            } else {
+                stickyHeader.classList.remove('scrolled');
+            }
+        });
+
+        const themeToggleButton = document.getElementById('theme-toggle');
+        const docEl = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        docEl.setAttribute('data-theme', savedTheme);
+        themeToggleButton.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggleButton.addEventListener('click', () => {
+            const currentTheme = docEl.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            docEl.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggleButton.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+/* --- Color Palette & Theming Variables --- */
+:root {
+    --bg-color: #f8f6f2;
+    --text-color: #111;
+    --text-color-muted: #555;
+    --card-bg-color: #fff;
+    --section-bg-color: #f9f9f9;
+    --border-color: #e0e0e0;
+    --header-bg-color: rgba(248, 246, 242, 0.85);
+    --shape-black: #111;
+    --shape-white: #fff;
+    --merit-color: #27ae60;
+    --demerit-color: #c0392b;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f0f0f0;
+    --text-color-muted: #aaa;
+    --card-bg-color: #2a2a2a;
+    --section-bg-color: #252525;
+    --border-color: #444;
+    --header-bg-color: rgba(26, 26, 26, 0.85);
+    --shape-black: #111;
+    --shape-white: #2a2a2a;
+    --merit-color: #2ecc71;
+    --demerit-color: #e74c3c;
+}
+
+/* --- Basic Reset & Global Styles --- */
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- Sticky Header --- */
+.sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 40px;
+    background-color: var(--header-bg-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 100;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease, background-color 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sticky-header.scrolled {
+    transform: translateY(0);
+}
+
+.sticky-logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.theme-toggle-button {
+    background: none;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle-button:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* --- Hero Section (First Viewport) --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* --- Main Title & Explore Button --- */
+.main-content h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: 1;
+    color: var(--text-color);
+}
+
+.explore-button {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 12px 35px;
+    border: 1px solid var(--text-color);
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: transparent;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.explore-button:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* --- Awards Panel (Right Side) --- */
+.awards-panel { position: absolute; top: 40px; right: 40px; display: flex; flex-direction: column; align-items: flex-end; gap: 30px; z-index: 2; }
+.badge, .scores { border: 1px solid var(--text-color); }
+.badge { text-align: center; padding: 10px 15px; width: 200px; }
+.badge-title { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.5px; }
+.badge-body { font-size: 0.65rem; text-transform: uppercase; margin-top: 4px; color: var(--text-color-muted); }
+.scores { display: flex; gap: 25px; background: var(--card-bg-color); padding: 15px 25px; }
+.score-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.score-label { font-size: 0.8rem; font-weight: 700; color: var(--text-color-muted); }
+.score-value { font-size: 1.5rem; font-weight: 700; color: var(--text-color); }
+
+/* --- 3D Shapes --- */
+.shape-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+.shape { position: absolute; will-change: transform; animation: float 30s infinite ease-in-out; }
+.cube { width: 80px; height: 80px; }
+.sphere { width: 100px; height: 100px; border-radius: 50%; }
+.black { background-color: var(--shape-black); }
+.white { background-color: var(--shape-white); border: 1px solid var(--border-color); }
+.shape:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+.shape:nth-child(2) { bottom: 20%; right: 15%; animation-delay: -8s; width: 120px; height: 120px; }
+.shape:nth-child(3) { bottom: 10%; left: 25%; animation-delay: -15s; width: 50px; height: 50px; }
+.shape:nth-child(4) { top: 10%; right: 20%; animation-delay: -22s; }
+@keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-30px) rotate(180deg); } 100% { transform: translateY(0px) rotate(360deg); } }
+
+/* --- Shoe Collection Content --- */
+.content-section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+.section-title { font-family: 'Poppins', sans-serif; font-size: 3rem; text-align: center; margin-bottom: 4rem; font-weight: 700; }
+.card-content p, #brand-list p, .merits-demerits-container li { line-height: 1.8; }
+
+/* Style Guide Card Updates */
+#style-guide { margin-bottom: 100px; }
+.card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+.card { background-color: var(--card-bg-color); border: 1px solid var(--border-color); text-align: center; transition: all 0.25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.08); }
+.card img { width: 100%; height: 250px; object-fit: cover; border-radius: 8px 8px 0 0; }
+.card-content { padding: 1.5rem; }
+.card-content h5 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+/* --- Shoe Finder (Updated Styles) --- */
+#shoe-finder {
+    background-color: var(--section-bg-color);
+    padding: 4rem;
+    margin-bottom: 100px;
+    border-radius: 8px;
+}
+
+#flowchart-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+#question-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+}
+
+#options-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.option-btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-color-muted);
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+    transform: translateY(-3px);
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+#result-container h4 {
+    font-size: 1.2rem;
+    color: var(--text-color-muted);
+    font-weight: 400;
+}
+
+#result-container #result-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 1rem 0 2rem;
+}
+
+#restart-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--bg-color);
+    background-color: var(--text-color-muted);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#restart-btn:hover {
+    background-color: var(--text-color);
+}
+
+/* --- Content Links --- */
+.card-content h5 a, #brand-list h5 a { color: inherit; text-decoration: none; transition: opacity 0.3s ease; }
+.card-content h5 a:hover, #brand-list h5 a:hover { opacity: 0.7; text-decoration: underline; }
+.card-content h5 a::after { content: ' →'; font-size: 1.2rem; display: inline-block; transition: transform 0.2s ease-out; }
+.card-content h5 a:hover::after { transform: translateX(4px); }
+
+/* Brand List */
+#brand-list { margin-bottom: 100px; }
+#brand-list ul { list-style: none; max-width: 800px; margin: 0 auto; border-top: 1px solid var(--border-color); }
+#brand-list li { padding: 2rem 1rem; border-bottom: 1px solid var(--border-color); }
+#brand-list h5 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+/* Merits & Demerits */
+.merits-demerits-container { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 900px; margin: 0 auto; }
+.merits-column h3, .demerits-column h3 { font-family: 'Poppins', sans-serif; font-size: 1.8rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid; }
+.merits-column h3 { color: var(--merit-color); border-color: var(--merit-color);}
+.demerits-column h3 { color: var(--demerit-color); border-color: var(--demerit-color);}
+.merits-column ul, .demerits-column ul { list-style: none; }
+.merits-column li, .demerits-column li { padding: 0.75rem 0; border-bottom: 1px solid var(--border-color); line-height: 1.5; }
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .sticky-header { padding: 1rem 20px; }
+    .awards-panel { top: 20px; right: 20px; gap: 20px; align-items: center; width: calc(100% - 40px); }
+    .badge, .scores { width: 100%; max-width: 250px; }
+    .scores { justify-content: space-around; }
+    .shape:nth-child(3) { display: none; }
+    .content-section { padding: 80px 20px; }
+    .section-title { font-size: 2.5rem; }
+    #shoe-finder, #merits-demerits { padding: 2rem; }
+    .merits-demerits-container { grid-template-columns: 1fr; gap: 4rem; }
+    #question-text { font-size: 1.8rem; }
+    #result-container #result-text { font-size: 2.8rem; }
+}
